@@ -1,0 +1,484 @@
+:root {
+    --green-dark-1: #203834;
+    --green-dark-2: #214E47;
+    --primary-teal: #043931;
+    --muted-mint: #90C29B;
+    --card-mint: #88B497;
+    --text-dark: #355C56;
+    --danger-red: #AA4C5C;
+    --bg-light: #DBDBDB;
+    --deep-accent: #00342C;
+    --vibrant-green: #2E7D32;
+    --light-green-bg: #E8F5E9;
+    --dark-green-text: #1B5E20;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background: linear-gradient(135deg, #DBDBDB 0%, #E8E8E8 100%);
+    min-height: 100vh;
+    color: var(--text-dark);
+    line-height: 1.6;
+    padding-top: 70px; /* لا يزال مهماً بسبب الرأس الثابت */
+}
+
+/* Fixed Header */
+.fixed-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--green-dark-1);
+    color: white;
+    padding: 15px 20px;
+    z-index: 2000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.fixed-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    flex-grow: 1; 
+    text-align: center; 
+}
+
+/* Login Section */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 70px);
+    padding: 20px;
+}
+
+.login-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+}
+
+.login-card h2 {
+    color: var(--green-dark-1);
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.form-group {
+    margin-bottom: 25px;
+    text-align: right;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    font-family: 'Tajawal', sans-serif;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--vibrant-green);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.2);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--vibrant-green);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.submit-btn:hover {
+    background: var(--green-dark-2);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(46, 125, 50, 0.4);
+}
+
+.loading {
+    display: none;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.loading.active {
+    display: block;
+}
+
+.spinner {
+    border: 3px solid rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    border-top: 3px solid var(--vibrant-green);
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Result Section */
+.result-container {
+    display: none;
+    min-height: calc(100vh - 70px);
+}
+
+.result-container.active {
+    display: block;
+}
+
+/* Navbar (تنسيقات الأيقونات التي تم نقلها للرأس) */
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-basis: 60px; 
+    justify-content: flex-start; 
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-basis: 60px;
+    justify-content: flex-end; 
+}
+
+.navbar i {
+    color: white;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.navbar i:hover {
+    transform: scale(1.1);
+}
+
+.fixed-header .navbar-left i,
+.fixed-header .navbar-right i {
+    color: white;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.fixed-header .navbar-left i:hover,
+.fixed-header .navbar-right i:hover {
+    transform: scale(1.1);
+}
+
+.user-badge {
+    width: 40px;
+    height: 40px;
+    background: var(--green-dark-2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+}
+
+/* Student Card */
+.student-card {
+    background: white;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.student-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.student-info i {
+    font-size: 1.5rem; 
+    color: var(--vibrant-green);
+}
+
+.student-info #studentName {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: black;
+}
+
+.student-details {
+    color: black;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Main Content */
+main {
+    padding: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.section-title-container {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    color: black;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: right;
+}
+
+.register-btn {
+    background: var(--green-dark-2); 
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 auto 30px;
+    transition: all 0.3s;
+}
+
+.register-btn:hover {
+    background: var(--deep-accent); 
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 52, 44, 0.4); 
+}
+
+/* Result Card */
+.result-card {
+    background: var(--vibrant-green);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(46, 125, 50, 0.2);
+    margin-bottom: 30px;
+}
+
+.card-header-bar {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-weight: 700;
+}
+
+.card-header-bar i {
+    color: white;
+    background: rgba(255, 255, 255, 0.3);
+    padding: 5px;
+    border-radius: 50%;
+    font-size: 0.9rem;
+}
+
+/*
+    *****************************************
+    * هذا هو التعديل الذي طلبته  *
+    *****************************************
+*/
+.card-title {
+    padding: 20px;
+    display: flex;
+    flex-direction: column; /* تغيير: لترتيب العناصر عمودياً */
+    align-items: center;   /* تغيير: لتوسيط العناصر أفقياً */
+    gap: 10px;             /* إضافة: لترك مسافة بين العنوان والشارة */
+    background: white;
+}
+
+.card-title h2 {
+    color: var(--vibrant-green);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.paid-badge {
+    background: var(--vibrant-green);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 20px;
+    background: white;
+}
+
+.result-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.result-header h3 {
+    color: var(--vibrant-green);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.result-text {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    text-align: center;
+    padding: 20px;
+    background: var(--light-green-bg);
+    border-radius: 12px;
+    border: 2px solid var(--vibrant-green);
+}
+
+.result-text span {
+    color: var(--dark-green-text);
+    font-weight: 700;
+}
+
+.dates-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: var(--bg-light);
+    border-radius: 10px;
+}
+
+.info-row span {
+    color: black;
+    font-weight: 600;
+}
+
+.info-row i {
+    color: var(--vibrant-green);
+    font-size: 1.1rem;
+}
+
+.cancel-btn {
+    width: 100%;
+    padding: 15px;
+    background: white;
+    color: var(--danger-red);
+    border: 2px solid var(--danger-red);
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 20px;
+}
+
+.cancel-btn:hover {
+    background: var(--danger-red);
+    color: white;
+}
+
+/* Footer */
+footer {
+    background: var(--green-dark-1);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* Error Message */
+.error-message {
+    background: #ffebee;
+    color: var(--danger-red);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+    display: none;
+    text-align: center;
+    font-weight: 600;
+}
+
+.error-message.active {
+    display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .login-card {
+        padding: 30px 20px;
+    }
+
+    .student-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .student-info {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* .card-title تم تعديله ليكون متجاوباً تلقائياً */
+
+    .info-row {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .fixed-header .navbar-left,
+    .fixed-header .navbar-right {
+        display: none !important; 
+    }
+}
